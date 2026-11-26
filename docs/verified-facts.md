@@ -4,13 +4,16 @@ Only numbers produced by a command in this repo go here, with date, machine and 
 
 ## Measured
 
-_None yet._ The integration tests and the benchmark have not run against Postgres (the development sandbox could not start a database).
+- 2026-11-26, GitHub Actions `ubuntu-latest`, `postgres:17-alpine`, commit `2964548`: the full suite passed with `-race`, none of the 7 integration tests skipped, `govulncheck` reported no vulnerabilities. That run proves, once each:
+  - 50 concurrent requests with one `Idempotency-Key` produced exactly 1 transaction and 49 replays.
+  - 32 workers × 25 random two-way transfers over 8 accounts finished with no deadlock, money conserved, every balance equal to the sum of its entries, and no account below zero.
+  - 4 relay workers drained the outbox (at least 120 events) with no event published twice.
+- Throughput and latency (`BenchmarkPostParallel`) have not been measured yet.
 
 ## Pending runs
 
 | Metric | Command | Notes |
 |---|---|---|
-| Invariant checks pass under concurrency | `go test -race -count=1 ./internal/integration` | 32 workers × 25 transfers, 8 accounts |
 | Posts per second, p50 / p99 latency (hot: 10 accounts, spread: 1,000 accounts) | `go test ./internal/integration -run '^$' -bench PostParallel -benchtime 5s -cpu 8,32` | record machine and Postgres version |
 | Repeated invariant runs with zero violations | `go test -race -count=20 -run Concurrent ./internal/integration` | report N |
 
