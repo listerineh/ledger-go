@@ -1,0 +1,9 @@
+/ledger
+/bin/
+*.test
+*.out
+test.log
+.env
+.env.*
+.claude/
+.ruff_cache/
