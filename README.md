@@ -61,7 +61,7 @@ curl -s localhost:8080/accounts -d '{"name":"cash","currency":"USD","allow_negat
 ```bash
 go test -race ./...                       # unit tests; integration tests skip without a database
 docker compose up -d db
-export LEDGER_TEST_DATABASE_URL='postgres://ledger:ledger@localhost:5432/ledger?sslmode=disable'
+export LEDGER_TEST_DATABASE_URL='postgres://ledger:ledger@localhost:5433/ledger?sslmode=disable'
 go test -race -count=1 ./...              # everything, against Postgres (wipes the public schema)
 go test ./internal/integration -run '^$' -bench PostParallel -benchtime 5s -cpu 8,32
 ```
@@ -107,7 +107,7 @@ Todo corre con `-race`, y CI falla si algún test de integración se salta.
 docker compose up --build
 go test -race ./...
 docker compose up -d db
-export LEDGER_TEST_DATABASE_URL='postgres://ledger:ledger@localhost:5432/ledger?sslmode=disable'
+export LEDGER_TEST_DATABASE_URL='postgres://ledger:ledger@localhost:5433/ledger?sslmode=disable'
 go test -race -count=1 ./...
 go test ./internal/integration -run '^$' -bench PostParallel -benchtime 5s -cpu 8,32
 ```
